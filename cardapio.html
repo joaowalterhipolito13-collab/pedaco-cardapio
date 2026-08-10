@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedaço — Cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{
+    font-family:'Nexa Rust Slab Black Shadow';
+    src:url('NexaRustSlab-BlackShadow01.otf') format('opentype');
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+  }
+  :root{
+    --creme:#F7EFDC;
+    --creme-2:#F1E4C6;
+    --carvao:#2B2622;
+    --mostarda:#E8A33D;
+    --mostarda-2:#D9901F;
+    --verde:#1C6B45;
+    --verde-2:#154F34;
+    --vermelho:#C62828;
+    --vermelho-2:#A11F1F;
+    --branco:#FFFDF7;
+    --shadow: 6px 6px 0 rgba(43,38,34,0.9);
+    --shadow-sm: 3px 3px 0 rgba(43,38,34,0.9);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--creme);
+    color:var(--carvao);
+    font-family:'Poppins',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{
+    background-image:
+      radial-gradient(ellipse 640px 420px at 6% 8%, rgba(139,101,58,.05), transparent 62%),
+      radial-gradient(ellipse 520px 400px at 96% 90%, rgba(139,101,58,.045), transparent 60%);
+    background-repeat:no-repeat,no-repeat;
+    background-attachment:fixed,fixed;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;}
+
+  .display{font-family:'Paytone One',cursive;}
+  .accent{font-family:'Nexa Rust Slab Black Shadow',cursive;letter-spacing:0.3px;}
+
+  /* ---------- checker strips ---------- */
+  .checker{
+    height:16px;
+    background-image:
+      linear-gradient(45deg, var(--c1) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--c1) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--c1) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--c1) 75%);
+    background-color:var(--c2);
+    background-size:16px 16px;
+    background-position:0 0, 0 8px, 8px -8px, -8px 0px;
+  }
+  .checker--verde{ --c1:var(--verde); --c2:var(--creme); }
+  .checker--vermelho{ --c1:var(--vermelho); --c2:var(--creme); }
+  .checker--mostarda{ --c1:var(--mostarda); --c2:var(--carvao); }
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HEADER ---------- */
+  header.site-header{
+    background:var(--creme);
+    padding:22px 0 18px;
+    border-bottom:3px solid var(--carvao);
+  }
+  .site-header .inner{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .brand-block{display:flex;align-items:center;gap:16px;}
+  .brand-block img{width:64px;height:64px;object-fit:contain;}
+  .brand-block h1{
+    font-family:'Nexa Rust Slab Black Shadow','Paytone One',cursive;
+    font-size:clamp(26px,4vw,36px);
+    color:var(--vermelho);
+    -webkit-text-stroke:1px var(--carvao);
+    margin:0;line-height:1;
+  }
+  .brand-block .sub{
+    font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--verde-2);margin-top:4px;
+  }
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--vermelho);color:var(--branco);
+    font-family:'Paytone One',cursive;font-size:13.5px;letter-spacing:.3px;
+    padding:12px 20px;border-radius:999px;border:2px solid var(--carvao);
+    box-shadow:var(--shadow-sm);
+    transition:transform .25s cubic-bezier(.2,.8,.3,1), box-shadow .25s;
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:6px 8px 0 rgba(43,38,34,.9);}
+  .btn-primary svg{width:16px;height:16px;flex:none;}
+
+  /* ---------- BUSCA ---------- */
+  .search-section{background:var(--creme);padding:14px 0;position:relative;z-index:45;}
+  .search-wrap{max-width:640px;margin:0 auto;position:relative;}
+  .search-input-row{
+    display:flex;align-items:center;gap:10px;
+    background:var(--branco);border:3px solid var(--carvao);border-radius:999px;
+    padding:11px 18px;box-shadow:var(--shadow-sm);
+  }
+  .search-input-row > svg{width:18px;height:18px;color:var(--vermelho);flex:none;}
+  .search-input{
+    flex:1;min-width:0;border:none;outline:none;background:transparent;
+    font-family:'Poppins',sans-serif;font-size:14px;color:var(--carvao);
+  }
+  .search-input::placeholder{color:#9b9184;}
+  .search-clear{
+    display:none;align-items:center;justify-content:center;flex:none;
+    appearance:none;border:none;cursor:pointer;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--creme-2);color:var(--carvao);font-size:14px;line-height:1;
+  }
+  .search-clear.is-visible{display:flex;}
+  .search-results{
+    position:absolute;top:calc(100% + 8px);left:0;right:0;
+    background:var(--branco);border:3px solid var(--carvao);border-radius:14px;
+    box-shadow:var(--shadow);max-height:60vh;overflow-y:auto;
+    opacity:0;transform:translateY(-6px);pointer-events:none;
+    transition:opacity .18s,transform .18s;z-index:46;
+  }
+  .search-results.is-open{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .search-result{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 16px;cursor:pointer;border-bottom:1px solid rgba(43,38,34,.12);
+    transition:background .15s;
+  }
+  .search-result:last-child{border-bottom:none;}
+  .search-result:hover{background:var(--creme-2);}
+  .search-result__name{display:block;font-weight:700;font-size:13.5px;color:var(--carvao);}
+  .search-result__cat{display:block;font-size:11px;color:#5b5147;margin-top:2px;}
+  .search-result__price{
+    font-family:'Poppins',sans-serif;font-weight:800;font-size:13px;color:var(--vermelho-2);
+    white-space:nowrap;flex:none;
+  }
+  .search-result__price--dual{display:flex;gap:12px;}
+  .sr-price-part{
+    display:flex;flex-direction:column;align-items:flex-end;
+    font-family:'Poppins',sans-serif;font-weight:800;font-size:12.5px;color:var(--vermelho-2);
+  }
+  .sr-price-part small{
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:8.5px;letter-spacing:.4px;
+    text-transform:uppercase;color:#5b5147;
+  }
+  .search-empty{padding:16px;text-align:center;font-size:13px;color:#5b5147;font-style:italic;}
+
+  @keyframes cardHighlight{
+    0%,100%{box-shadow:var(--shadow-sm);}
+    25%{box-shadow:0 0 0 6px rgba(198,40,40,.35), var(--shadow-sm);}
+  }
+  .prod-card.is-highlighted{animation:cardHighlight 1.4s ease;}
+
+  /* ---------- BANNER CAROUSEL ---------- */
+  .banner-section{background:var(--carvao);padding:18px 0;position:relative;}
+  .banner-carousel{
+    position:relative;max-width:1120px;margin:0 auto;padding:0 24px;
+  }
+  .banner-track{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:16px;scrollbar-width:none;border-radius:14px;
+  }
+  .banner-track::-webkit-scrollbar{display:none;}
+  .banner-slide{
+    scroll-snap-align:start;flex:0 0 100%;
+    height:clamp(140px,22vw,220px);
+    border-radius:14px;border:3px dashed rgba(247,239,220,.35);
+    background:repeating-linear-gradient(135deg, rgba(247,239,220,.05) 0 18px, transparent 18px 36px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--creme);text-align:center;
+  }
+  .banner-slide svg{width:34px;height:34px;opacity:.7;}
+  .banner-slide .b-label{font-family:'Paytone One',cursive;font-size:15px;letter-spacing:.5px;}
+  .banner-slide .b-note{font-size:12px;color:#c9c0ae;max-width:320px;}
+  .banner-dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
+  .banner-dot{
+    width:9px;height:9px;border-radius:50%;background:rgba(247,239,220,.3);
+    border:none;cursor:pointer;padding:0;transition:background .25s,transform .25s;
+  }
+  .banner-dot.active{background:var(--mostarda);transform:scale(1.25);}
+
+  /* ---------- CATEGORY NAV ---------- */
+  .cat-nav{
+    position:sticky;top:0;z-index:40;
+    background:var(--creme);
+    border-bottom:3px solid var(--carvao);
+    box-shadow:0 4px 0 rgba(43,38,34,.06);
+  }
+  .cat-nav-bar{
+    max-width:1120px;margin:0 auto;padding:10px 14px;
+    display:flex;align-items:center;gap:4px;
+  }
+  .cat-nav-viewport{position:relative;flex:1;min-width:0;}
+  .cat-nav-inner{
+    display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;
+    scroll-behavior:smooth;padding:2px 2px;
+  }
+  .cat-nav-inner::-webkit-scrollbar{display:none;}
+  .cat-nav-fade{
+    position:absolute;top:0;bottom:0;width:26px;pointer-events:none;
+    opacity:0;transition:opacity .2s;
+  }
+  .cat-nav-fade--left{left:0;background:linear-gradient(90deg, var(--creme), rgba(247,239,220,0));}
+  .cat-nav-fade--right{right:0;background:linear-gradient(-90deg, var(--creme), rgba(247,239,220,0));}
+  .cat-nav-viewport.has-overflow-left .cat-nav-fade--left,
+  .cat-nav-viewport.has-overflow-right .cat-nav-fade--right{opacity:1;}
+  .cat-nav__arrow{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    border:2.5px solid var(--carvao);background:var(--verde);color:var(--branco);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-sm);
+    transition:background .2s,transform .2s,opacity .2s,box-shadow .2s;
+  }
+  .cat-nav__arrow svg{width:19px;height:19px;flex:none;}
+  .cat-nav__arrow:hover{background:var(--verde-2);transform:translateY(-2px) scale(1.05);box-shadow:5px 7px 0 rgba(43,38,34,.9);}
+  .cat-nav__arrow.is-hidden{opacity:0;pointer-events:none;}
+  @media(max-width:640px){
+    .cat-nav__arrow{display:none;}
+    .cat-nav-bar{padding:10px 12px;}
+  }
+  .cat-chip{
+    white-space:nowrap;flex:none;
+    font-family:'Paytone One',cursive;font-size:12.5px;letter-spacing:.3px;
+    padding:9px 16px;border-radius:999px;border:2px solid var(--carvao);
+    background:var(--branco);color:var(--carvao);cursor:pointer;
+    transition:background .2s,color .2s,transform .2s;
+  }
+  .cat-chip:hover{transform:translateY(-2px);}
+  .cat-chip.active{background:var(--verde);color:var(--branco);border-color:var(--carvao);}
+  .cat-chip--vegano{border-color:var(--verde);color:var(--verde-2);}
+  .cat-chip--vegano:hover{background:var(--verde);color:var(--branco);}
+
+  /* ---------- MODAL: Produtos Veganos (só abre se clicar, não ocupa espaço na página) ---------- */
+  .vegan-modal{
+    position:fixed;inset:0;z-index:210;
+    background:rgba(43,38,34,.92);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .vegan-modal.is-open{opacity:1;pointer-events:auto;}
+  .vegan-modal__panel{
+    background:var(--creme);border:4px solid var(--carvao);border-radius:18px;
+    width:min(920px,100%);max-height:88vh;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    transform:scale(.94);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  }
+  .vegan-modal.is-open .vegan-modal__panel{transform:scale(1);}
+  .vegan-modal__header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 26px;border-bottom:3px solid var(--carvao);background:var(--verde);
+    flex:none;
+  }
+  .vegan-modal__header h2{
+    font-family:'Paytone One',cursive;font-size:19px;color:var(--branco);margin:0;
+  }
+  .vegan-modal__close{
+    appearance:none;border:none;cursor:pointer;flex:none;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--branco);color:var(--carvao);font-size:19px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-sm);transition:transform .2s;
+  }
+  .vegan-modal__close:hover{transform:scale(1.08) rotate(90deg);}
+  .vegan-modal__body{padding:22px 26px 28px;overflow-y:auto;}
+  .vegan-modal__body .subgroup-head:first-child{margin-top:0;}
+  @media(max-width:760px){
+    .vegan-modal__body .prod-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CATEGORY SECTIONS ---------- */
+  section.category{padding:52px 0 12px;scroll-margin-top:70px;}
+
+  /* full-bleed checker strip between categories, breaks out of the centered .wrap */
+  .cat-divider{
+    width:100vw;position:relative;left:50%;transform:translateX(-50%);
+  }
+  .cat-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .cat-head h2{
+    font-family:'Paytone One',cursive;
+    font-size:clamp(24px,3.4vw,34px);
+    margin:0;color:var(--carvao);
+  }
+  .cat-head .cat-kicker{
+    font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase;
+    color:var(--vermelho-2);margin-bottom:6px;
+  }
+  .cat-head__title-row{display:flex;align-items:center;gap:14px;}
+
+  .cat-toggle{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    border:2px solid var(--carvao);background:var(--branco);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;
+    box-shadow:var(--shadow-sm);
+    transition:background .2s, transform .25s cubic-bezier(.2,.8,.3,1);
+  }
+  .cat-toggle:hover{background:var(--creme-2);transform:translateY(-2px);}
+  .cat-toggle__icon{
+    width:16px;height:16px;color:var(--carvao);
+    transform:rotate(180deg);
+    transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  }
+  section.category.is-collapsed .cat-toggle__icon{transform:rotate(0deg);}
+
+  /* ---------- accordion collapse (CSS-grid trick, no JS height calc) ---------- */
+  .cat-collapse{
+    display:grid;grid-template-rows:1fr;
+    transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1), opacity .3s ease;
+    opacity:1;
+  }
+  .cat-collapse__inner{overflow:hidden;min-height:0;}
+  section.category.is-collapsed .cat-collapse{grid-template-rows:0fr;opacity:0;}
+
+  .sort-toggle{
+    display:inline-flex;border:2px solid var(--carvao);border-radius:999px;overflow:hidden;
+    flex:none;
+  }
+  .sort-btn{
+    appearance:none;border:none;cursor:pointer;background:var(--branco);color:var(--carvao);
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:12.5px;
+    padding:9px 16px;transition:background .2s,color .2s;
+  }
+  .sort-btn + .sort-btn{border-left:2px solid var(--carvao);}
+  .sort-btn.active{background:var(--mostarda);color:var(--carvao);}
+
+  /* ---------- PRODUCT GRID / CARD ---------- */
+  .prod-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:16px;
+  }
+  .subgroup-head{
+    font-family:'Paytone One',cursive;font-size:15px;color:var(--verde-2);
+    margin:0 0 14px;padding-bottom:8px;
+    border-bottom:2px dashed rgba(43,38,34,.25);
+    scroll-margin-top:76px;
+  }
+  .subgroup-grid + .subgroup-head{margin-top:8px;}
+
+  /* ---------- sub-nav (índice de subcategorias, ex: dentro de Pizzas Tradicionais) ---------- */
+  .subcat-nav{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin:-8px 0 24px;
+  }
+  .subcat-chip{
+    appearance:none;cursor:pointer;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:11.5px;
+    padding:7px 14px;border-radius:999px;
+    border:2px solid var(--verde);background:var(--branco);color:var(--verde-2);
+    transition:background .2s,color .2s,transform .2s;
+  }
+  .subcat-chip:hover{background:var(--verde);color:var(--branco);transform:translateY(-2px);}
+
+  /* ---------- "monte sua massa" (massa + molho, não é um card de produto) ---------- */
+  .massas-card{
+    background:var(--branco);border:3px solid var(--carvao);border-radius:14px;
+    box-shadow:var(--shadow-sm);padding:22px;
+    display:grid;grid-template-columns:1fr 1fr;gap:26px;
+  }
+  .massas-card--vegano{border-color:var(--verde);}
+  .massas-col__title{
+    font-family:'Paytone One',cursive;font-size:13px;color:var(--verde-2);
+    text-transform:uppercase;letter-spacing:.4px;margin:0 0 12px;
+  }
+  .massas-list, .massas-sauce-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .massas-list li{
+    font-size:13px;font-weight:600;padding:9px 12px;
+    background:var(--creme-2);border:2px solid var(--carvao);border-radius:8px;
+  }
+  .massas-sauce-list li{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 12px;background:var(--creme-2);border:2px solid var(--carvao);border-radius:8px;
+  }
+  .massas-sauce-list .sauce-name{display:block;font-size:13px;font-weight:700;color:var(--carvao);}
+  .massas-sauce-list .sauce-type{display:block;font-size:10.5px;color:#5b5147;font-weight:400;}
+  .massas-sauce-list .sauce-price{
+    font-family:'Poppins',sans-serif;font-weight:800;font-size:14px;color:var(--vermelho-2);
+    white-space:nowrap;
+  }
+  .massas-note{
+    font-size:12.5px;line-height:1.6;color:#5b5147;
+    background:rgba(232,163,61,.16);border:2px dashed var(--mostarda-2);border-radius:10px;
+    padding:12px 16px;margin:16px 0 0;
+  }
+  .massas-card + .massas-note + .btn-whats{margin-top:16px;}
+
+  @media(max-width:600px){
+    .massas-card{grid-template-columns:1fr;}
+  }
+
+  .prod-card{
+    position:relative;
+    background:var(--branco);border:3px solid var(--carvao);border-radius:14px;
+    box-shadow:var(--shadow-sm);
+    display:flex;gap:16px;padding:16px;
+    transition:transform .3s cubic-bezier(.2,.8,.3,1), box-shadow .3s cubic-bezier(.2,.8,.3,1);
+  }
+  .prod-card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:8px 10px 0 rgba(43,38,34,.9);}
+  .prod-card--vegano{border-color:var(--verde);}
+  .prod-tag{
+    position:absolute;top:-11px;left:14px;
+    background:var(--mostarda);color:var(--carvao);
+    font-family:'Paytone One',cursive;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;border:2px solid var(--carvao);
+  }
+  .prod-tag--vegano{background:var(--verde);color:var(--branco);}
+
+  .group-note{
+    font-size:12.5px;line-height:1.6;color:#5b5147;
+    background:rgba(28,107,69,.1);border:2px dashed var(--verde);border-radius:10px;
+    padding:12px 16px;margin:0 0 16px;
+  }
+  .prod-card__img{
+    position:relative;overflow:hidden;
+    flex:none;width:108px;height:108px;border-radius:10px;
+    border:2px solid var(--carvao);padding:0;margin:0;appearance:none;
+    background:var(--creme-2)
+      linear-gradient(45deg, rgba(43,38,34,.05) 25%, transparent 25%),
+    background-color:var(--creme-2);
+    background-image:
+      linear-gradient(45deg, rgba(43,38,34,.05) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(43,38,34,.05) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(43,38,34,.05) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(43,38,34,.05) 75%);
+    background-size:14px 14px;
+    background-position:0 0,0 7px,7px -7px,-7px 0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .prod-card__img svg{width:52px;height:52px;}
+  .prod-card__img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .prod-card__img.is-photo{cursor:pointer;}
+  .prod-card__zoom{
+    position:absolute;inset:auto 0 0 0;
+    background:linear-gradient(0deg, rgba(43,38,34,.88), rgba(43,38,34,0));
+    color:var(--branco);font-size:9px;font-weight:700;text-align:center;padding:5px 0 4px;
+    opacity:0;transform:translateY(100%);
+    transition:opacity .25s, transform .25s;
+  }
+  .prod-card__img.is-photo:hover .prod-card__zoom,
+  .prod-card__img.is-photo:focus-visible .prod-card__zoom{opacity:1;transform:translateY(0);}
+  .prod-card__body{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .prod-name{
+    font-family:'Paytone One',cursive;font-size:16.5px;margin:0 0 4px;color:var(--carvao);
+    line-height:1.25;
+  }
+  .prod-ing{
+    font-size:12.5px;line-height:1.5;color:#5b5147;margin:0 0 10px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .price-row{display:flex;gap:8px;margin:auto 0 10px;flex-wrap:wrap;}
+  .price-chip{
+    border:2px solid var(--carvao);border-radius:8px;
+    background:var(--vermelho);box-shadow:var(--shadow-sm);
+    padding:5px 12px;text-align:center;line-height:1.2;
+  }
+  .price-chip span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,253,247,.8);}
+  .price-chip strong{font-family:'Poppins',sans-serif;font-weight:800;font-size:17px;letter-spacing:.2px;color:var(--branco);}
+  /* comanda / ticket-style order button */
+  .btn-whats{
+    position:relative;
+    display:inline-flex;align-items:stretch;
+    height:40px;
+    background:var(--creme-2);color:var(--carvao);
+    font-family:'Paytone One',cursive;font-size:11px;letter-spacing:.2px;text-transform:uppercase;
+    border:2px solid var(--carvao);border-radius:4px;
+    box-shadow:var(--shadow-sm);
+    clip-path:polygon(
+      0 0, calc(100% - 7px) 0,
+      100% 8.3%, calc(100% - 7px) 16.6%,
+      100% 25%, calc(100% - 7px) 33.3%,
+      100% 41.6%, calc(100% - 7px) 50%,
+      100% 58.3%, calc(100% - 7px) 66.6%,
+      100% 75%, calc(100% - 7px) 83.3%,
+      100% 91.6%, calc(100% - 7px) 100%,
+      0 100%
+    );
+    transition:transform .22s cubic-bezier(.2,.8,.3,1), box-shadow .22s;
+  }
+  .btn-whats:hover{transform:translateY(-2px);box-shadow:5px 7px 0 rgba(43,38,34,.9);}
+  .btn-whats__icon{
+    display:flex;align-items:center;justify-content:center;
+    width:34px;flex:none;color:var(--vermelho);
+  }
+  .btn-whats__icon svg{width:15px;height:15px;}
+  .btn-whats__divider{
+    position:relative;flex:none;width:0;align-self:stretch;
+    margin:6px 0;border-left:2px dashed var(--carvao);
+  }
+  .btn-whats__divider::before,
+  .btn-whats__divider::after{
+    content:"";position:absolute;left:50%;transform:translateX(-50%);
+    width:9px;height:9px;border-radius:50%;
+    background:var(--branco);border:2px solid var(--carvao);
+  }
+  .btn-whats__divider::before{top:-11px;}
+  .btn-whats__divider::after{bottom:-11px;}
+  .btn-whats__label{
+    display:flex;align-items:center;
+    padding:0 16px 0 10px;white-space:nowrap;
+  }
+
+  .empty-msg{
+    font-size:13.5px;color:#5b5147;font-style:italic;padding:18px 0 30px;
+  }
+
+  /* ---------- LIGHTBOX (ampliar foto do produto) ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(43,38,34,.92);
+    display:flex;align-items:center;justify-content:center;
+    padding:40px;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .lightbox.is-open{opacity:1;pointer-events:auto;}
+  .lightbox__img{
+    max-width:min(560px,90vw);max-height:82vh;
+    border:5px solid var(--branco);border-radius:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    transform:scale(.92);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  }
+  .lightbox.is-open .lightbox__img{transform:scale(1);}
+  .lightbox__caption{
+    position:fixed;left:0;right:0;bottom:24px;text-align:center;
+    font-family:'Paytone One',cursive;color:var(--creme);font-size:15px;
+    padding:0 20px;
+  }
+  .lightbox__close{
+    appearance:none;border:none;cursor:pointer;
+    position:fixed;top:22px;right:26px;
+    width:44px;height:44px;border-radius:50%;
+    background:var(--creme);color:var(--carvao);
+    font-size:26px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s;
+  }
+  .lightbox__close:hover{transform:scale(1.08) rotate(90deg);}
+
+  /* ---------- PROMO FLUTUANTE ---------- */
+  .promo-float{
+    position:fixed;left:16px;bottom:16px;z-index:55;
+    max-width:230px;
+    transform:translateY(140%) rotate(-3deg);
+    opacity:0;
+    transition:transform .5s cubic-bezier(.22,1.2,.36,1), opacity .4s ease;
+    pointer-events:none;
+  }
+  .promo-float.is-visible{transform:translateY(0) rotate(-3deg);opacity:1;pointer-events:auto;}
+  .promo-float:hover{transform:translateY(-4px) rotate(-1deg);}
+  .promo-float__card{
+    position:relative;display:block;
+    background:var(--branco);border:3px solid var(--carvao);border-radius:14px;
+    box-shadow:var(--shadow);
+    padding:16px 16px 14px;
+  }
+  .promo-float__badge{
+    display:inline-block;background:var(--vermelho);color:var(--branco);
+    font-family:'Paytone One',cursive;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;border:2px solid var(--carvao);
+    margin-bottom:8px;
+    animation:promoPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes promoPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  .promo-float__name{
+    font-family:'Paytone One',cursive;font-size:15px;color:var(--carvao);
+    margin:0 0 4px;line-height:1.25;
+  }
+  .promo-float__price{
+    font-size:13px;color:#5b5147;
+  }
+  .promo-float__price strong{
+    font-family:'Paytone One',cursive;font-size:19px;color:var(--vermelho-2);
+  }
+  .promo-float__cta{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:10px;background:var(--verde);color:var(--branco);
+    font-family:'Paytone One',cursive;font-size:11px;text-transform:uppercase;
+    padding:9px 10px;border-radius:999px;border:2px solid var(--carvao);
+  }
+  .promo-float__cta svg{width:13px;height:13px;flex:none;}
+  .promo-float__close{
+    position:absolute;top:-11px;right:-11px;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--carvao);color:var(--creme);border:2px solid var(--branco);
+    font-size:16px;line-height:1;cursor:pointer;appearance:none;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s;
+  }
+  .promo-float__close:hover{transform:scale(1.1) rotate(90deg);}
+  @media(max-width:480px){
+    .promo-float{left:10px;bottom:10px;max-width:180px;}
+    .promo-float__card{padding:12px 12px 11px;}
+    .promo-float__name{font-size:13.5px;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--carvao);color:var(--creme);padding:44px 0 30px;margin-top:20px;}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start;}
+  footer h4{font-family:'Paytone One',cursive;font-size:15px;color:var(--mostarda);margin:0 0 10px;}
+  footer p{font-size:13px;line-height:1.7;color:#dcd4c4;margin:0;}
+  footer .version{margin-top:22px;font-size:11px;color:#8b8275;letter-spacing:1px;}
+
+  @media(max-width:760px){
+    .prod-grid{grid-template-columns:1fr;}
+    .prod-card{flex-direction:row;}
+    .cat-head{align-items:flex-start;}
+  }
+  @media(max-width:480px){
+    .prod-card__img{width:88px;height:88px;}
+    .prod-card__img svg{width:42px;height:42px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition-duration:.001ms !important;animation-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap inner">
+    <div class="brand-block">
+      <img src="LOGOTIPO-PEDAÇO - PNG.png" alt="Pedaço Pizzaria">
+      <div>
+        <h1>PEDAÇO</h1>
+        <div class="sub">Pizzaria &amp; Cantina · Cardápio</div>
+      </div>
+    </div>
+    <a class="btn-primary" href="https://wa.me/5517991233611" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.01 3C9.38 3 4 8.38 4 15.01c0 2.35.65 4.55 1.78 6.43L4 29l7.75-1.73a11.9 11.9 0 0 0 4.26.78h.01c6.63 0 12-5.38 12-12.01C28.02 8.38 22.64 3 16.01 3zm0 21.8c-1.4 0-2.76-.36-3.95-1.05l-.28-.16-4.6 1.03 1.07-4.48-.18-.29a9.7 9.7 0 0 1-1.5-5.24c0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 10.19-9.16 10.19zm5.38-7.32c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.19.29-.75.95-.92 1.15-.17.19-.34.22-.63.07-.29-.15-1.23-.45-2.34-1.44-.86-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.66-1.6-.91-2.18-.24-.58-.48-.5-.66-.51-.17-.01-.36-.01-.56-.01s-.51.07-.78.36c-.27.29-1.02 1-1.02 2.45s1.05 2.84 1.19 3.04c.15.19 2.06 3.15 5 4.41.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.11.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/></svg>
+      Peça pelo WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- ============ BUSCA ============ -->
+<div class="search-section">
+  <div class="wrap search-wrap">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Buscar pizza, lanche, bebida…" autocomplete="off">
+      <button type="button" class="search-clear" id="searchClear" aria-label="Limpar busca">×</button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+  </div>
+</div>
+
+<!-- ============ BANNER CAROUSEL ============ -->
+<div class="banner-section">
+  <div class="banner-carousel">
+    <div class="banner-track" id="bannerTrack">
+      <div class="banner-slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span class="b-label">Espaço para banner 1</span>
+        <span class="b-note">Reservado para promoções e benefícios — imagem a ser adicionada</span>
+      </div>
+      <div class="banner-slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span class="b-label">Espaço para banner 2</span>
+        <span class="b-note">Reservado para promoções e benefícios — imagem a ser adicionada</span>
+      </div>
+      <div class="banner-slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span class="b-label">Espaço para banner 3</span>
+        <span class="b-note">Reservado para promoções e benefícios — imagem a ser adicionada</span>
+      </div>
+    </div>
+    <div class="banner-dots" id="bannerDots"></div>
+  </div>
+</div>
+
+<!-- ============ CATEGORY NAV ============ -->
+<nav class="cat-nav" aria-label="Categorias do cardápio">
+  <div class="cat-nav-bar">
+    <button class="cat-nav__arrow cat-nav__arrow--left is-hidden" id="catNavPrev" type="button" aria-label="Categorias anteriores">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="cat-nav-viewport">
+      <div class="cat-nav-inner" id="catNav"></div>
+      <div class="cat-nav-fade cat-nav-fade--left" aria-hidden="true"></div>
+      <div class="cat-nav-fade cat-nav-fade--right" aria-hidden="true"></div>
+    </div>
+    <button class="cat-nav__arrow cat-nav__arrow--right" id="catNavNext" type="button" aria-label="Mais categorias">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap" id="menuWrap"></div>
+
+<!-- ============ LIGHTBOX (ampliar foto do produto) ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Fechar">×</button>
+  <img class="lightbox__img" id="lightboxImg" src="" alt="">
+  <p class="lightbox__caption" id="lightboxCaption"></p>
+</div>
+
+<!-- ============ MODAL: PRODUTOS VEGANOS ============ -->
+<div class="vegan-modal" id="veganModal" aria-hidden="true">
+  <div class="vegan-modal__panel">
+    <div class="vegan-modal__header">
+      <h2>🌱 Produtos Veganos</h2>
+      <button class="vegan-modal__close" id="veganModalClose" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div class="vegan-modal__body" id="veganModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ PROMO FLUTUANTE ============ -->
+<div class="promo-float" id="promoFloat"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Pedaço Pizzaria &amp; Cantina</h4>
+      <p>Peça pelo WhatsApp: (17) 99123-3611<br>Cardápio sujeito a alteração sem aviso prévio.</p>
+    </div>
+    <div>
+      <h4>Horário</h4>
+      <p>Terça a domingo · 18h às 23h<br>Fechado às segundas</p>
+    </div>
+  </div>
+  <div class="wrap"><p class="version">PEDAÇO PIZZARIA — CARDÁPIO DIGITAL</p></div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — edite aqui
+   ========================================================= */
+const WHATSAPP_NUMBER = "5517991233611"; // apenas números, com DDI+DDD
+
+/* Categorias exibidas no cabeçalho/nav, na ordem em que aparecem.
+   "id" precisa bater com a chave usada em MENU abaixo. */
+const CATEGORIES = [
+  { id: "mais-vendidas",   label: "Mais Vendidas" },
+  { id: "tradicionais",    label: "Pizzas Tradicionais" },
+  { id: "veganas",         label: "Pizzas Veganas" },
+  { id: "doces",           label: "Pizzas Doces" },
+  { id: "lanches-exclusivos", label: "Lanches Exclusivos da Casa" },
+  { id: "lanches",         label: "Lanches" },
+  { id: "entradas-saladas",label: "Entradas e Saladas" },
+  { id: "pratos-massas",   label: "Pratos e Massas" },
+  { id: "sobremesas",      label: "Sobremesas" },
+  { id: "bebidas",         label: "Bebidas" },
+];
+
+/* Selo flutuante de oferta — aparece no canto da tela após alguns segundos.
+   Defina enabled:false para desativar. */
+const PROMO_FLOAT = {
+  enabled: true,
+  badge: "Oferta do dia",
+  name: "Pizza Broto Floresta Negra",
+  price: 19.90,
+  delayMs: 1500,
+};
+
+/* Itens de exemplo — troque nome, ingredientes, preços e "img" (url da foto)
+   quando os produtos definitivos chegarem. A ordem de cada lista abaixo é a
+   ordem usada em "Mais relevantes" (quem decide a ordem é a pizzaria).
+   Pizzas usam "sizes:{grande,broto}"; itens de tamanho único usam "price". */
+const MENU = {
+  "mais-vendidas": [
+    { name:"Calabresa", tag:"Mais Vendida", ingredients:"Molho de tomate, mussarela, calabresa fatiada, cebola e orégano.", sizes:{grande:54.90, broto:34.90}, img:"Fotos Cardápio/Calabresa Acebolada.png" },
+    { name:"Frango com Catupiry", tag:"Mais Vendida", ingredients:"Molho de tomate, mussarela, frango desfiado e catupiry original.", sizes:{grande:59.90, broto:37.90}, img:"Fotos Cardápio/Frango C catupiry.png" },
+    { name:"Margherita", tag:"Mais Vendida", ingredients:"Molho de tomate, mussarela, tomate fresco, manjericão e azeite.", sizes:{grande:52.90, broto:33.90}, img:"Fotos Cardápio/Marguerita.png.jpg" },
+  ],
+  /* "tradicionais" é agrupada por subcategoria (vinda da planilha). Cada
+     grupo vira um mini-título dentro da seção quando ordenada por
+     "Mais Relevantes"; em "Ordem A-Z" os grupos somem e tudo é misturado
+     e ordenado junto. */
+  "tradicionais": [
+    { group:"Pizzas Especiais", items:[
+      { name:"Melanzana", ingredients:"Molho, berinjela, mussarela e tomate.", sizes:{grande:59.90, broto:37.50}, img:"Fotos Cardápio/Melanzana.jpg" },
+      { name:"Shimeji", ingredients:"Molho, shimeji, cream cheese e mussarela.", sizes:{grande:79.90, broto:49.90}, img:"" },
+      { name:"Strogonoff de Carne", ingredients:"Molho, mussarela, strogonoff de carne e batata palha.", sizes:{grande:90.00, broto:56.00}, img:"" },
+      { name:"Filé Mignon", ingredients:"Molho, filé mignon, mussarela, tomate seco e rúcula.", sizes:{grande:115.00, broto:72.00}, img:"Fotos Cardápio/Filé Mignon.png" },
+      { name:"Filé C/ Catupiry", ingredients:"Molho, filé mignon, mussarela, catupiry e alho frito.", sizes:{grande:130.00, broto:81.00}, img:"" },
+    ]},
+    { group:"Pizzas de Queijo", items:[
+      { name:"Mussarela", ingredients:"Molho, mussarela, tomate e orégano.", sizes:{grande:59.90, broto:37.50}, img:"Fotos Cardápio/Mussarela.png" },
+      { name:"Marguerita", ingredients:"Molho, mussarela, manjericão e tomate.", sizes:{grande:62.50, broto:38.90}, img:"Fotos Cardápio/Marguerita.png" },
+      { name:"Napolitana", ingredients:"Molho, mussarela, parmesão e tomate.", sizes:{grande:59.90, broto:37.50}, img:"" },
+      { name:"Gorgonzola", ingredients:"Molho, mussarela, gorgonzola e tomate.", sizes:{grande:62.00, broto:38.90}, img:"Fotos Cardápio/Gorgonzola.png" },
+      { name:"Três Queijos", ingredients:"Molho, mussarela, parmesão e catupiry.", sizes:{grande:89.00, broto:58.00}, img:"Fotos Cardápio/3 queijos.png" },
+      { name:"Quatro Queijos", ingredients:"Molho, mussarela, provolone, parmesão e catupiry.", sizes:{grande:99.00, broto:64.50}, img:"" },
+    ]},
+    { group:"Pizzas de Calabresa", items:[
+      { name:"Baiana", ingredients:"Molho, ovo, calabresa fatiada, pimenta e cebola.", sizes:{grande:45.90, broto:30.00}, img:"Fotos Cardápio/Baiana.png" },
+      { name:"Italiana", ingredients:"Molho, calabresa fatiada, cebola e mussarela.", sizes:{grande:62.00, broto:40.50}, img:"" },
+      { name:"Pizza Bella", ingredients:"Molho, calabresa fatiada, mussarela e parmesão.", sizes:{grande:67.00, broto:41.90}, img:"" },
+      { name:"Cubana", ingredients:"Molho, calabresa fatiada, vinagrete, bacon e parmesão.", sizes:{grande:62.00, broto:40.50}, img:"Fotos Cardápio/Cubana.png" },
+      { name:"Diretoria", ingredients:"Molho, calabresa fatiada, champignon, mussarela e manjericão.", sizes:{grande:72.00, broto:47.00}, img:"" },
+      { name:"Pepperoni", ingredients:"Molho, mussarela, pepperoni e azeitona preta.", sizes:{grande:67.00, broto:41.90}, img:"Fotos Cardápio/Pepperoni.jpg" },
+    ]},
+    { group:"Pizzas de Atum", items:[
+      { name:"Atum II", ingredients:"Molho, atum, cebola e catupiry.", sizes:{grande:69.00, broto:43.50}, img:"Fotos Cardápio/Atum 2.jpg" },
+      { name:"Brasileira", ingredients:"Molho, atum, palmito, ovo, mussarela e cebola.", sizes:{grande:89.00, broto:56.00}, img:"Fotos Cardápio/Brasileira.jpg" },
+    ]},
+    { group:"Pizzas de Frango", items:[
+      { name:"Frango C/ Catupiry", ingredients:"Molho, frango desfiado coberto com catupiry.", sizes:{grande:62.90, broto:39.50}, img:"Fotos Cardápio/Frango C catupiry.png" },
+      { name:"Cheddar I", ingredients:"Molho, frango desfiado coberto com cheddar.", sizes:{grande:62.90, broto:39.50}, img:"Fotos Cardápio/Cheddar 1.png" },
+      { name:"Frango Smoky", ingredients:"Molho, filé de frango em cubos fritos com molho especial defumado e coberto com cream cheese.", sizes:{grande:62.90, broto:39.50}, img:"Fotos Cardápio/Frango Smoke.png" },
+      { name:"Jardineira", ingredients:"Molho, frango desfiado, bacon e cobertura de mussarela.", sizes:{grande:69.90, broto:44.00}, img:"Fotos Cardápio/Jardineira.jpg" },
+      { name:"Frango ao Creme de Milho", ingredients:"Molho, frango desfiado ao creme de milho, azeitonas e orégano.", sizes:{grande:47.90, broto:30.00}, img:"" },
+      { name:"Frango Português", ingredients:"Molho, frango desfiado, bacon, ervilha, ovo, palmito, milho e cobertura de catupiry.", sizes:{grande:95.00, broto:59.90}, img:"Fotos Cardápio/Frango Portugues.png" },
+    ]},
+    { group:"Pizzas de Lombo", items:[
+      { name:"Lombo II", ingredients:"Molho, lombo fatiado coberto com catupiry.", sizes:{grande:61.90, broto:38.90}, img:"Fotos Cardápio/Lombo 2.jpg" },
+      { name:"Serrana", ingredients:"Molho, lombo fatiado, creme de milho, mussarela e tomate.", sizes:{grande:69.90, broto:44.00}, img:"" },
+      { name:"Lombo Grilled", ingredients:"Molho, lombo suíno cortado em cubos, frito em molho especial defumado e coberto com cream cheese.", sizes:{grande:66.90, broto:42.00}, img:"" },
+      { name:"Montagna", ingredients:"Molho, lombo suíno frito, creme de milho, mussarela e tomate.", sizes:{grande:79.00, broto:49.90}, img:"Fotos Cardápio/Montagna.png" },
+      { name:"Americana", ingredients:"Molho, lombo fatiado, champignon, bacon e mussarela.", sizes:{grande:78.00, broto:50.50}, img:"" },
+      { name:"Lombão", ingredients:"Molho, lombo fatiado, mussarela, bacon, parmesão e catupiry.", sizes:{grande:95.00, broto:59.90}, img:"Fotos Cardápio/Lombao.jpg" },
+    ]},
+    { group:"Pizzas Vegetarianas", items:[
+      { name:"Milho C/ Mussarela", ingredients:"Molho, milho e mussarela.", sizes:{grande:52.00, broto:37.00}, img:"" },
+      { name:"Tomate Seco", ingredients:"Molho, mussarela, tomate seco e rúcula.", sizes:{grande:62.90, broto:39.50}, img:"Fotos Cardápio/Rucula C tomate Seco.jpg" },
+      { name:"Vegetariana", ingredients:"Molho, ervilha, milho, palmito e mussarela.", sizes:{grande:59.90, broto:37.90}, img:"" },
+      { name:"Palmito", ingredients:"Molho, palmito, cebola e mussarela.", sizes:{grande:59.00, broto:36.90}, img:"" },
+      { name:"Escarola", ingredients:"Molho, escarola, palmito e mussarela.", sizes:{grande:65.90, broto:41.50}, img:"" },
+      { name:"Tricoline", ingredients:"Molho, brócolis, mussarela e tomate seco.", sizes:{grande:69.00, broto:43.00}, img:"Fotos Cardápio/Grande Tricoline.jpg" },
+    ]},
+    { group:"Pizzas Diversas", items:[
+      { name:"Mista", ingredients:"Molho, presunto com mussarela e tomate.", sizes:{grande:53.00, broto:34.00}, img:"Fotos Cardápio/Mista Mussarela.png" },
+      { name:"Bacon", ingredients:"Molho, bacon, tomate, ovo e mussarela.", sizes:{grande:59.90, broto:37.90}, img:"Fotos Cardápio/Bacon.png" },
+      { name:"Carne Seca", ingredients:"Molho, carne seca, catupiry e tomate.", sizes:{grande:74.00, broto:46.90}, img:"Fotos Cardápio/Carne Seca.jpg" },
+      { name:"Portuguesa", ingredients:"Molho, presunto, ovos, palmito, ervilha, cebola e mussarela.", sizes:{grande:76.00, broto:47.90}, img:"Fotos Cardápio/Portuguesa.jpg" },
+      { name:"Siciliana", ingredients:"Molho, bacon, champignon, ovo, mussarela e manjericão.", sizes:{grande:69.90, broto:44.00}, img:"" },
+      { name:"Brócolis", ingredients:"Molho, brócolis, palmito, bacon, cobertura de catupiry.", sizes:{grande:69.90, broto:44.00}, img:"Fotos Cardápio/brócolis.jpg" },
+      { name:"Zuchini 2", ingredients:"Molho, abobrinha, mussarela, bacon e alho frito.", sizes:{grande:67.90, broto:42.90}, img:"" },
+      { name:"Mama-Mia", ingredients:"Molho, presunto, bacon, mussarela e catupiry.", sizes:{grande:86.00, broto:54.00}, img:"Fotos Cardápio/Mama Mia.png" },
+    ]},
+  ],
+  "veganas": [
+    { name:"Filé Vegano", ingredients:"Molho de tomate, filé de glúten, tofupiry, tomate seco e rúcula.", sizes:{grande:79.00, broto:50.00}, img:"Fotos Cardápio/Filé Vegana Tofu e alho.jpg" },
+    { name:"FiléPiry", ingredients:"Molho de tomate, filé de glúten, tofupiry e alho frito.", sizes:{grande:79.00, broto:50.00}, img:"Fotos Cardápio/Filépiry vegana.jpg" },
+    { name:"Strogonoff", ingredients:"Molho de tomate, proteína de soja, champignon, tofupiry e batata palha.", sizes:{grande:72.00, broto:45.00}, img:"Fotos Cardápio/Strogonoff Vegana.jpg" },
+    { name:"Bolonhesa", ingredients:"Molho de tomate, proteína de soja e tofupiry.", sizes:{grande:66.00, broto:41.00}, img:"Fotos Cardápio/Bolonhesa Vegana.jpg" },
+    { name:"Supreme", ingredients:"Molho de tomate, champignon, manjericão, tomate seco e tofupiry.", sizes:{grande:66.00, broto:42.00}, img:"" },
+    { name:"Champignon", ingredients:"Molho de tomate, champignon, palmito e tofupiry.", sizes:{grande:63.00, broto:40.00}, img:"" },
+    { name:"Zuchini", ingredients:"Molho de tomate, abobrinha, tofupiry e alho frito.", sizes:{grande:60.00, broto:38.00}, img:"Fotos Cardápio/Zuchini Vegana.jpg" },
+    { name:"Tricolini", ingredients:"Molho de tomate, brócolis, tofupiry e tomate seco.", sizes:{grande:60.00, broto:38.00}, img:"Fotos Cardápio/Tricolini vegana.jpg" },
+    { name:"Escarola", ingredients:"Molho de tomate, escarola, palmito e tofupiry.", sizes:{grande:58.00, broto:36.00}, img:"" },
+    { name:"Brócolis", ingredients:"Molho de tomate, palmito, brócolis e tofupiry.", sizes:{grande:60.00, broto:38.00}, img:"Fotos Cardápio/Brócolis Vegana.jpg" },
+    { name:"Tomate Seco", ingredients:"Molho de tomate, tomate seco, tofupiry e rúcula.", sizes:{grande:57.00, broto:35.00}, img:"" },
+    { name:"Melanzana", ingredients:"Molho de tomate, berinjela, tofupiry e tomate.", sizes:{grande:46.00, broto:29.00}, img:"Fotos Cardápio/Melanzana vegana.jpg" },
+    { name:"Shimeji", ingredients:"Molho de tomate, shimeji e tofupiry.", sizes:{grande:65.00, broto:41.00}, img:"Fotos Cardápio/Shimeji vegana.jpg" },
+    { name:"Palmito", ingredients:"Molho de tomate, palmito, cebola e tofupiry.", sizes:{grande:58.00, broto:36.00}, img:"" },
+    { name:"Milho", ingredients:"Molho de tomate, milho e tofupiry.", sizes:{grande:47.00, broto:30.00}, img:"Fotos Cardápio/Milho e Tofupiry vegana.jpg" },
+    { name:"Frango Vegano", ingredients:"Molho de tomate, jaca desfiada e tofupiry.", sizes:{grande:57.90, broto:37.50}, img:"Fotos Cardápio/Frango Vegano.jpg" },
+  ],
+  "doces": [
+    { name:"Romeu e Julieta", ingredients:"Goiabada coberta com catupiry.", sizes:{grande:46.00, broto:28.90}, img:"" },
+    { name:"Creme de Avelã", ingredients:"Creme de avelã com cerejas em cima.", sizes:{grande:49.90, broto:31.50}, img:"Fotos Cardápio/Creme de Avelã c cereja.png" },
+    { name:"Brigadeiro", ingredients:"Chocolate em calda e chocolate granulado.", sizes:{grande:49.90, broto:31.50}, img:"Fotos Cardápio/Brigadeiro.png" },
+    { name:"Banana Nevada", ingredients:"Chocolate branco e banana.", sizes:{grande:55.00, broto:34.00}, img:"" },
+    { name:"Romeu e Julieta Veg", tag:"Vegano", ingredients:"Goiabada e tofupiry.", sizes:{grande:45.00, broto:28.00}, img:"Fotos Cardápio/Romeu e Julieta vegana.jpg" },
+    { name:"Chocolate Veg", tag:"Vegano", ingredients:"Chocolate 70% cacau e cereja.", sizes:{grande:49.00, broto:29.00}, img:"Fotos Cardápio/CHocolate Vegano.jpg" },
+  ],
+  /* Lanches que só a Pedaço faz — receitas próprias, sem equivalente em
+     outras lanchonetes. Cada linha (Pizza Burguer, Napoli Burguer, etc)
+     é um subgrupo à parte, no mesmo padrão de "tradicionais". */
+  "lanches-exclusivos": [
+    { group:"Pizza Burguer", items:[
+      { name:"Clássico Burguer", ingredients:"Hambúrguer Gourmet de 180g, mussarela, molho especial e cobertura de parmesão gratinado.", price:26.50, img:"Fotos Cardápio/Pizza Burguer.png" },
+      { name:"Burguer Salada", ingredients:"Hambúrguer Gourmet de 180g, mussarela, rúcula, rodelas de tomate, molho especial e cobertura de parmesão gratinado.", price:28.50, img:"" },
+      { name:"Burguer Tomate Seco", ingredients:"Hambúrguer Gourmet de 180g, mussarela, rúcula, tomate seco, molho especial e cobertura de parmesão gratinado.", price:33.50, img:"" },
+      { name:"Big Burguer", ingredients:"Hambúrguer Gourmet 180g, mussarela, bacon, ovo, rúcula, rodelas de tomate, molho especial e cobertura de parmesão gratinado.", price:35.50, img:"" },
+      { name:"Big Duplo", ingredients:"02 Hambúrgueres Gourmet 180g, mussarela, bacon, ovo, rúcula, rodelas de tomate, molho especial e cobertura de parmesão gratinado.", price:47.00, img:"" },
+    ]},
+    { group:"Napoli Burguer", items:[
+      { name:"Napoli Burguer Simples", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, mussarela e molho especial.", price:29.50, img:"" },
+      { name:"Napoli Burguer Salada", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, mussarela, rúcula, rodelas de tomate e molho especial.", price:31.50, img:"" },
+      { name:"Napoli Burguer Tomate Seco", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, mussarela, rúcula, tomate seco e molho especial.", price:36.50, img:"" },
+      { name:"Big Napoli Burguer", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, mussarela, bacon, ovo, rúcula, rodelas de tomate e molho especial.", price:38.50, img:"" },
+    ]},
+    { group:"Napoli Burguer Vegano", note:"Hambúrguer Vegano: jaca, proteína de soja, leite de soja, linhaça e lecitina de soja.", items:[
+      { name:"Napoli Burguer Simples Veg", tag:"Vegano", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, Tofupiry e molho especial.", price:25.00, img:"" },
+      { name:"Napoli Burguer Salada Veg", tag:"Vegano", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, Tofupiry, rúcula, rodelas de tomate e molho especial.", price:27.00, img:"" },
+      { name:"Napoli Burguer Tomate Seco Veg", tag:"Vegano", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, Tofupiry, rúcula, tomate seco e molho especial.", price:29.90, img:"" },
+      { name:"Big Napoli Burguer Veg", tag:"Vegano", ingredients:"Na massa de pizza, Hambúrguer Gourmet de 180g, Tofupiry, Provolone Veg, rúcula, rodelas de tomate e molho especial.", price:35.00, img:"" },
+    ]},
+    { group:"Vegan Pizzaburguer", items:[
+      { name:"Pizzaburguer Clássico Veg", tag:"Vegano", ingredients:"Hambúrguer de proteína de soja, catupiry vegano e cebola.", price:20.00, img:"Fotos Cardápio/Pizzaburguer vegano.jpg" },
+      { name:"Pizzaburguer Salada Veg", tag:"Vegano", ingredients:"Hambúrguer de proteína de soja, catupiry vegano, alface e tomate.", price:22.00, img:"" },
+      { name:"Pizzaburguer Tomate Seco Veg", tag:"Vegano", ingredients:"Hambúrguer de proteína de soja, catupiry vegano e tomate seco.", price:25.00, img:"" },
+    ]},
+    { group:"Vegan Wrap", items:[
+      { name:"Wrap Clássico Veg", tag:"Vegano", ingredients:"Hambúrguer de proteína de soja, catupiry vegano e cebola no wrap.", price:20.00, img:"" },
+      { name:"Wrap Salada Veg", tag:"Vegano", ingredients:"Hambúrguer de proteína de soja, catupiry vegano, alface e tomate.", price:22.00, img:"" },
+      { name:"Wrap Tomate Seco Veg", tag:"Vegano", ingredients:"Hambúrguer de proteína de soja, catupiry vegano e tomate seco.", price:25.00, img:"" },
+    ]},
+  ],
+  "lanches": [
+    { group:"Hambúrguer", items:[
+      { name:"X - Burguer", ingredients:"01 Hamb Art 180g, presunto e mussarela.", price:25.50, img:"" },
+      { name:"X - Egg", ingredients:"01 Hamb Art 180g, mussarela e ovo.", price:27.50, img:"" },
+      { name:"X - Salada", ingredients:"01 Hamb Art 180g, presunto, mussarela, alface e tomate.", price:28.50, img:"" },
+      { name:"X - Bacon", ingredients:"01 Hamb Art 180g, presunto, mussarela e bacon.", price:30.50, img:"" },
+      { name:"X - Tudo", ingredients:"01 Hamb Art 180g, presunto, mussarela, alface, tomate, bacon e ovo.", price:35.50, img:"" },
+      { name:"X - Duplo", ingredients:"02 Hamb Art 180g, presunto, mussarela, alface, tomate, bacon e ovo.", price:45.50, img:"" },
+    ]},
+    { group:"Filé de Peito de Frango", items:[
+      { name:"Peito Simples", ingredients:"Peito de frango, presunto e mussarela.", price:25.50, img:"" },
+      { name:"Peito Egg", ingredients:"Peito de frango, presunto, mussarela e ovo.", price:27.50, img:"" },
+      { name:"Peito Salada", ingredients:"Peito de frango, presunto, mussarela, alface e tomate.", price:28.50, img:"" },
+      { name:"Peito Bacon", ingredients:"Peito de frango, presunto, mussarela e bacon.", price:30.50, img:"" },
+      { name:"Peito Tudo", ingredients:"Peito de frango, presunto, mussarela, alface, tomate e ovo.", price:35.50, img:"" },
+    ]},
+    { group:"Filé Mignon", items:[
+      { name:"Filé Simples", ingredients:"Filé Mignon, presunto e mussarela.", price:41.50, img:"" },
+      { name:"Filé Egg", ingredients:"Filé Mignon, presunto, mussarela e ovo.", price:43.50, img:"" },
+      { name:"Filé Salada", ingredients:"Filé Mignon, presunto, mussarela, alface e tomate.", price:44.00, img:"" },
+      { name:"Filé Bacon", ingredients:"Filé Mignon, presunto, mussarela e bacon.", price:46.00, img:"" },
+      { name:"Filé Tudo", ingredients:"Filé Mignon, presunto, mussarela, alface, tomate, bacon e ovo.", price:56.00, img:"" },
+    ]},
+    { group:"No Francês", items:[
+      { name:"Americano", ingredients:"Presunto, mussarela, alface, tomate e dois ovos.", price:24.00, img:"" },
+      { name:"Bauru", ingredients:"Filé mignon, mussarela, cebola e tomate.", price:44.00, img:"" },
+    ]},
+  ],
+  "entradas-saladas": [
+    { group:"Entradas", items:[
+      { name:"Crostinis", ingredients:"Massa de pizza bem fininha, azeite, especiarias e parmesão.", price:11.50, img:"Fotos Cardápio/Crostines.jpg" },
+      { name:"Bruschetta Italiana", ingredients:"Pão italiano torrado, molho de tomate, tomate concassê, azeitonas pretas e parmesão em lascas.", price:33.50, img:"Fotos Cardápio/Bruschestta.jpg" },
+      { name:"Batata Frita c/ Cheddar e Bacon", ingredients:"300g de batata frita com cheddar e bacon.", price:32.90, img:"Fotos Cardápio/Batata C Cheddar e Bacon.jpg" },
+    ]},
+    { group:"Saladas", items:[
+      { name:"Insalata Caprese", ingredients:"Alface, rúcula, tomate, azeitonas pretas e mussarela.", price:24.90, img:"Fotos Cardápio/Salada Caprese.jpg" },
+      { name:"Insalata Di Pezzo", ingredients:"Alface, rúcula, tomate seco, palmito e azeitonas.", price:32.00, img:"" },
+      { name:"Salada Combinada Filé de Frango", ingredients:"Alface, rúcula, tomate, filé de frango grelhado, molho velouté e champignon.", price:37.50, img:"Fotos Cardápio/Salada Frango.jpg" },
+      { name:"Salada Combinada Filé Mignon", ingredients:"Alface, rúcula, tomate, filé mignon grelhado, molho madeira e champignon.", price:59.90, img:"Fotos Cardápio/Salada FIlé Mignon.jpg" },
+      { name:"Porção de Arroz (adicional)", ingredients:"Adicional para tornar a salada mais completa.", price:13.00, img:"" },
+    ]},
+  ],
+  "pratos-massas": [
+    { group:"Risottos", items:[
+      { name:"Risoto de Tomate Seco", ingredients:"Tomate seco, mussarela, parmesão, tomate concassê e arroz arbório.", price:48.00, img:"Fotos Cardápio/Risotto de tomate seco.png" },
+      { name:"Risoto de Shimeji", ingredients:"Shimeji, tomate concassê, champignon, parmesão e arroz arbório.", price:42.50, img:"Fotos Cardápio/Risotto de Shimeji.png" },
+      { name:"Risoto de Filé Mignon", ingredients:"Filé mignon em tiras, champignon, molho madeira e arroz arbório.", price:69.90, img:"Fotos Cardápio/Risotto e Filé Mignon.png" },
+    ]},
+    { group:"Pratos Principais", items:[
+      { name:"Filé de Saint Peter", ingredients:"Filé de Saint Peter à crosta de amendoim, guarnecido de arroz branco com legumes sauté.", price:46.90, img:"Fotos Cardápio/Filé Saint Peter.png" },
+      { name:"Filé de Frango ao Creme de Milho", ingredients:"Filé de frango grelhado, creme de milho, batata rustini e arroz branco.", price:45.90, img:"" },
+      { name:"Saltimboca Francesa", ingredients:"Filé mignon grelhado, bacon, arroz branco e guarnição francesa.", price:62.50, img:"" },
+      { name:"Filé a Parmegiana", ingredients:"Filé mignon empanado, molho ao sugo, mussarela, parmesão, arroz branco e batata frita.", price:69.90, img:"Fotos Cardápio/Filé a Parmegiana.png" },
+      { name:"Filé Amazonas", ingredients:"Filé Mignon, arroz branco, mussarela, tomate seco, brócolis, palmito, molho demiglace e rúcula.", price:79.90, img:"Fotos Cardápio/Filé Amazonas.jpg" },
+      { name:"Porpetone Di Pezzo", ingredients:"Porpetone recheado, molho ao sugo, mussarela, parmesão, talharim e brócolis.", price:54.00, img:"Fotos Cardápio/Porpettone.jpg" },
+    ]},
+    { group:"Pratos Veganos", items:[
+      { name:"Escondidinho de Carne Veg", tag:"Vegano", ingredients:"Purê de batata, extrato de soja, proteína de soja (carne), tofupiry e temperos.", price:45.90, img:"" },
+      { name:"Escondidinho de Frango Veg", tag:"Vegano", ingredients:"Purê de batata, carne de jaca desfiada, extrato de soja, tofupiry e temperos.", price:45.90, img:"Fotos Cardápio/Escondidinho de frango Vegano foto - PNG.png" },
+    ]},
+  ],
+  "sobremesas": [
+    { name:"Frozen de Jabuticaba", ingredients:"Sorvete de iogurte e geléia de jabuticaba.", price:25.00, img:"Fotos Cardápio/Frozen Jabuticaba.jpg" },
+    { name:"Creme de Papaia", ingredients:"Sorvete de creme, mamão papaia e creme de cassis (licor).", price:30.00, img:"" },
+    { name:"Milk Shake", ingredients:"Sabores: Capuccino, Chocolate, Flocos, Morango ou Ovomaltine.", price:19.00, img:"" },
+    { name:"Petit Gateau", ingredients:"Sorvete de creme, bolinho do petit gateau e ganache.", price:30.00, img:"Fotos Cardápio/Petit Gateau.jpg" },
+  ],
+  "bebidas": [
+    { name:"Coca-Cola 2L", ingredients:"Refrigerante gelado, garrafa de 2 litros.", price:14.90, img:"" },
+    { name:"Guaraná Antarctica 2L", ingredients:"Refrigerante gelado, garrafa de 2 litros.", price:13.90, img:"" },
+    { name:"Água Mineral 500ml", ingredients:"Com ou sem gás.", price:5.00, img:"" },
+  ],
+};
+
+/* "Monte sua massa": não é uma lista de produtos, é uma combinação
+   (massa + molho). Renderizada como um bloco especial dentro de
+   "Pratos e Massas" em vez de cards individuais — ver EXTRA_BLOCKS. */
+const MASSAS_MOLHOS = {
+  massas: ["Nhoque", "Rigatoni", "Penne", "Talharim", "Lasanha Mussarela", "Rondele Mussarela", "Lasanha Presunto e Mussarela", "Rondele Presunto e Mussarela"],
+  molhos: [
+    { name:"Ao Sugo", tipo:"Molho Vermelho", price:26.00 },
+    { name:"Pomodoro", tipo:"Molho Vermelho", price:29.00 },
+    { name:"Matriciana", tipo:"Molho Vermelho", price:37.00 },
+    { name:"Bolonhesa", tipo:"Molho Vermelho", price:32.00 },
+    { name:"Quatro Queijos", tipo:"Molho Branco", price:33.00 },
+  ],
+  nota: "O preço final da massa é o preço do molho escolhido. Para Lasanhas e Rondeles, acrescenta-se R$ 7,00 ao valor do molho.",
+};
+
+function sauceListHTML(molhos){
+  return molhos.map(m=>`
+    <li>
+      <span>
+        <strong class="sauce-name">${m.name}</strong>
+        <small class="sauce-type">${m.tipo}${m.desc ? " — " + m.desc : ""}</small>
+      </span>
+      <strong class="sauce-price">${formatPrice(m.price)}</strong>
+    </li>`).join("");
+}
+
+function massasMolhosHTML(){
+  const massasLis = MASSAS_MOLHOS.massas.map(m=>`<li>${m}</li>`).join("");
+  return `
+    <h3 class="subgroup-head">Monte sua Massa</h3>
+    <div class="massas-card">
+      <div class="massas-col">
+        <p class="massas-col__title">Escolha a massa</p>
+        <ul class="massas-list">${massasLis}</ul>
+      </div>
+      <div class="massas-col">
+        <p class="massas-col__title">Escolha o molho</p>
+        <ul class="massas-sauce-list">${sauceListHTML(MASSAS_MOLHOS.molhos)}</ul>
+      </div>
+    </div>
+    <p class="massas-note">📌 ${MASSAS_MOLHOS.nota}</p>
+    <a class="btn-whats" href="${waLink("Massa personalizada (escolher tipo de massa e molho)")}" target="_blank" rel="noopener">
+      <span class="btn-whats__icon">${WHATS_ICON}</span>
+      <span class="btn-whats__divider"></span>
+      <span class="btn-whats__label">Pedir no Whats</span>
+    </a>`;
+}
+
+/* versão vegana do "monte sua massa" — massas e molhos próprios */
+const VEGAN_MASSAS_MOLHOS = {
+  massas: ["Penne", "Farfaloni", "Rigatoni"],
+  molhos: [
+    { name:"Ao Sugo", tipo:"Molho Especial", desc:"Molho de tomate especial.", price:28.00 },
+    { name:"Bolonhesa", tipo:"Molho Especial", desc:"Molho de tomate especial e proteína de soja.", price:32.00 },
+    { name:"Strogonoff", tipo:"Molho Especial", desc:"Molho de tomate especial, champignon e proteína de soja.", price:32.00 },
+    { name:"Pomodoro", tipo:"Molho Especial", desc:"Molho de tomate especial, azeitonas pretas, tomate concassê, manjericão e vinho vegano.", price:31.00 },
+  ],
+};
+
+function veganMassasMolhosHTML(){
+  const massasLis = VEGAN_MASSAS_MOLHOS.massas.map(m=>`<li>${m}</li>`).join("");
+  return `
+    <h3 class="subgroup-head">Monte sua Massa Vegana <span class="prod-tag prod-tag--vegano" style="position:static;display:inline-block;vertical-align:middle;margin-left:8px;">Vegano</span></h3>
+    <div class="massas-card massas-card--vegano">
+      <div class="massas-col">
+        <p class="massas-col__title">Escolha a massa</p>
+        <ul class="massas-list">${massasLis}</ul>
+      </div>
+      <div class="massas-col">
+        <p class="massas-col__title">Escolha o molho</p>
+        <ul class="massas-sauce-list">${sauceListHTML(VEGAN_MASSAS_MOLHOS.molhos)}</ul>
+      </div>
+    </div>
+    <a class="btn-whats" href="${waLink("Massa vegana personalizada (escolher tipo de massa e molho)")}" target="_blank" rel="noopener">
+      <span class="btn-whats__icon">${WHATS_ICON}</span>
+      <span class="btn-whats__divider"></span>
+      <span class="btn-whats__label">Pedir no Whats</span>
+    </a>`;
+}
+
+/* Blocos extras anexados ao fim de uma categoria, além dos produtos normais. */
+const EXTRA_BLOCKS = {
+  "pratos-massas": ()=> massasMolhosHTML() + veganMassasMolhosHTML(),
+};
+
+/* =========================================================
+   ÍCONES
+   ========================================================= */
+const PIZZA_ICON = `
+<svg viewBox="0 0 100 100" fill="none">
+  <path d="M50 12 L92 82 L8 82 Z" fill="#F1E4C6" stroke="#2B2622" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 12 L92 82 L8 82 Z" fill="none" stroke="#E8A33D" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <circle cx="50" cy="40" r="5" fill="#C62828" stroke="#2B2622" stroke-width="2"/>
+  <circle cx="35" cy="58" r="5" fill="#C62828" stroke="#2B2622" stroke-width="2"/>
+  <circle cx="65" cy="58" r="5" fill="#C62828" stroke="#2B2622" stroke-width="2"/>
+  <circle cx="50" cy="72" r="5" fill="#C62828" stroke="#2B2622" stroke-width="2"/>
+</svg>`;
+
+const WHATS_ICON = `<svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.01 3C9.38 3 4 8.38 4 15.01c0 2.35.65 4.55 1.78 6.43L4 29l7.75-1.73a11.9 11.9 0 0 0 4.26.78h.01c6.63 0 12-5.38 12-12.01C28.02 8.38 22.64 3 16.01 3zm0 21.8c-1.4 0-2.76-.36-3.95-1.05l-.28-.16-4.6 1.03 1.07-4.48-.18-.29a9.7 9.7 0 0 1-1.5-5.24c0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 10.19-9.16 10.19zm5.38-7.32c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.19.29-.75.95-.92 1.15-.17.19-.34.22-.63.07-.29-.15-1.23-.45-2.34-1.44-.86-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.66-1.6-.91-2.18-.24-.58-.48-.5-.66-.51-.17-.01-.36-.01-.56-.01s-.51.07-.78.36c-.27.29-1.02 1-1.02 2.45s1.05 2.84 1.19 3.04c.15.19 2.06 3.15 5 4.41.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.11.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/></svg>`;
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function formatPrice(v){
+  return "R$ " + v.toFixed(2).replace(".", ",");
+}
+function normalizeText(str){
+  return str.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+function slugify(str){
+  return normalizeText(str).replace(/[^a-z0-9]+/g, "-").replace(/(^-+|-+$)/g, "");
+}
+function waLink(name){
+  const text = encodeURIComponent(`Olá! Gostaria de pedir: ${name} 🍕`);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+}
+function priceRowHTML(item){
+  if(item.sizes){
+    return `<div class="price-row">
+      <div class="price-chip"><span>Grande</span><strong>${formatPrice(item.sizes.grande)}</strong></div>
+      <div class="price-chip"><span>Broto</span><strong>${formatPrice(item.sizes.broto)}</strong></div>
+    </div>`;
+  }
+  return `<div class="price-row">
+    <div class="price-chip"><span>Valor</span><strong>${formatPrice(item.price)}</strong></div>
+  </div>`;
+}
+function imgBlockHTML(item){
+  if(item.img){
+    return `<button type="button" class="prod-card__img is-photo" data-full="${item.img}" data-caption="${item.name}" aria-label="Ampliar foto de ${item.name}">
+      <img src="${item.img}" alt="${item.name}">
+      <span class="prod-card__zoom">🔍 Ampliar</span>
+    </button>`;
+  }
+  return `<div class="prod-card__img">${PIZZA_ICON}</div>`;
+}
+function cardHTML(item, catId){
+  const cardId = `card-${catId}-${slugify(item.name)}`;
+  const isVegano = catId === "veganas" || item.tag === "Vegano";
+  return `
+  <article class="prod-card${isVegano ? " prod-card--vegano" : ""}" id="${cardId}">
+    ${item.tag ? `<span class="prod-tag${item.tag === "Vegano" ? " prod-tag--vegano" : ""}">${item.tag}</span>` : ""}
+    ${imgBlockHTML(item)}
+    <div class="prod-card__body">
+      <h3 class="prod-name">${item.name}</h3>
+      <p class="prod-ing">${item.ingredients}</p>
+      ${priceRowHTML(item)}
+      <a class="btn-whats" href="${waLink(item.name)}" target="_blank" rel="noopener">
+        <span class="btn-whats__icon">${WHATS_ICON}</span>
+        <span class="btn-whats__divider"></span>
+        <span class="btn-whats__label">Pedir no Whats</span>
+      </a>
+    </div>
+  </article>`;
+}
+
+/* =========================================================
+   RENDER — nav, seções e cards
+   ========================================================= */
+const sortState = {}; // { catId: "relevancia" | "az" }
+
+function buildStaticLayout(){
+  const catNav = document.getElementById("catNav");
+  const menuWrap = document.getElementById("menuWrap");
+
+  const categoryChips = CATEGORIES.map((c,i)=>
+    `<button class="cat-chip${i===0?" active":""}" data-target="${c.id}">${c.label}</button>`
+  );
+  categoryChips.splice(1, 0, `<button class="cat-chip cat-chip--vegano" id="veganModalTrigger" type="button">🌱 Produtos Veganos</button>`);
+  catNav.innerHTML = categoryChips.join("");
+
+  const dividerColors = ["checker--verde", "checker--vermelho", "checker--mostarda"];
+
+  menuWrap.innerHTML = CATEGORIES.map((c,i)=>{
+    sortState[c.id] = "relevancia";
+    const divider = i===0 ? "" : `<div class="checker cat-divider ${dividerColors[(i-1) % dividerColors.length]}"></div>`;
+
+    const raw = MENU[c.id] || [];
+    const isGrouped = raw[0] && raw[0].items !== undefined;
+    const subNav = isGrouped ? `
+      <div class="subcat-nav">
+        ${raw.map((g,gi)=>`<button type="button" class="subcat-chip" data-cat="${c.id}" data-target="sub-${c.id}-${gi}">${g.group}</button>`).join("")}
+      </div>` : "";
+
+    return `
+    ${divider}
+    <section class="category" id="${c.id}">
+      <div class="cat-head">
+        <div class="cat-head__title-row">
+          <button type="button" class="cat-toggle" data-cat="${c.id}" aria-expanded="true" aria-controls="collapse-${c.id}" aria-label="Minimizar categoria ${c.label}">
+            <svg class="cat-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div>
+            <div class="cat-kicker">Cardápio</div>
+            <h2>${c.label}</h2>
+          </div>
+        </div>
+        <div class="sort-toggle" data-cat="${c.id}">
+          <button class="sort-btn active" data-mode="relevancia">Mais Relevantes</button>
+          <button class="sort-btn" data-mode="az">Ordem A-Z</button>
+        </div>
+      </div>
+      ${subNav}
+      <div class="cat-collapse" id="collapse-${c.id}">
+        <div class="cat-collapse__inner">
+          <div class="cat-body" id="grid-${c.id}"></div>
+        </div>
+      </div>
+    </section>`;
+  }).join("");
+}
+
+/* Uma categoria pode ser uma lista simples de itens, ou (ex: "tradicionais")
+   uma lista de subgrupos no formato { group, items }. Algumas categorias
+   também têm um bloco extra fixo (ex: "Monte sua Massa"), ver EXTRA_BLOCKS. */
+function renderCategory(catId){
+  const raw = MENU[catId] || [];
+  const container = document.getElementById("grid-"+catId);
+  const extraHTML = EXTRA_BLOCKS[catId] ? EXTRA_BLOCKS[catId]() : "";
+
+  if(raw.length === 0){
+    container.innerHTML = extraHTML || `<div class="empty-msg">Em breve, novidades nesta categoria.</div>`;
+    return;
+  }
+
+  const isGrouped = raw[0] && raw[0].items !== undefined;
+  let mainHTML;
+
+  if(!isGrouped){
+    let list = [...raw];
+    if(sortState[catId] === "az"){
+      list.sort((a,b)=>a.name.localeCompare(b.name, "pt-BR"));
+    }
+    mainHTML = `<div class="prod-grid">${list.map(item=>cardHTML(item, catId)).join("")}</div>`;
+  } else if(sortState[catId] === "az"){
+    const flat = raw.flatMap(g=>g.items).sort((a,b)=>a.name.localeCompare(b.name, "pt-BR"));
+    mainHTML = `<div class="prod-grid">${flat.map(item=>cardHTML(item, catId)).join("")}</div>`;
+  } else {
+    mainHTML = raw.map((g,gi)=>`
+      <h3 class="subgroup-head" id="sub-${catId}-${gi}">${g.group}</h3>
+      ${g.note ? `<p class="group-note">📌 ${g.note}</p>` : ""}
+      <div class="prod-grid subgroup-grid">${g.items.map(item=>cardHTML(item, catId)).join("")}</div>
+    `).join("");
+  }
+
+  container.innerHTML = mainHTML + extraHTML;
+}
+
+function renderAll(){
+  CATEGORIES.forEach(c=>renderCategory(c.id));
+}
+
+/* =========================================================
+   EVENTOS — ordenação, navegação, scroll spy
+   ========================================================= */
+function wireSortToggles(){
+  document.querySelectorAll(".sort-toggle").forEach(toggle=>{
+    const catId = toggle.dataset.cat;
+    toggle.querySelectorAll(".sort-btn").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        toggle.querySelectorAll(".sort-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        sortState[catId] = btn.dataset.mode;
+        renderCategory(catId);
+      });
+    });
+  });
+}
+
+function wireCatToggles(){
+  document.querySelectorAll(".cat-toggle").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const section = document.getElementById(btn.dataset.cat);
+      if(!section) return;
+      const collapsed = section.classList.toggle("is-collapsed");
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.setAttribute("aria-label", (collapsed ? "Expandir" : "Minimizar") + " categoria");
+    });
+  });
+}
+
+function wireSubcatNav(){
+  document.querySelectorAll(".subcat-chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      const catId = chip.dataset.cat;
+      const targetId = chip.dataset.target;
+
+      /* garante que a categoria esteja expandida */
+      const section = document.getElementById(catId);
+      if(section && section.classList.contains("is-collapsed")){
+        section.classList.remove("is-collapsed");
+        const toggleBtn = document.querySelector(`.cat-toggle[data-cat="${catId}"]`);
+        if(toggleBtn){
+          toggleBtn.setAttribute("aria-expanded", "true");
+          toggleBtn.setAttribute("aria-label", "Minimizar categoria");
+        }
+      }
+
+      /* os subtítulos só existem em "Mais Relevantes" — volta pra esse modo se precisar */
+      if(sortState[catId] !== "relevancia"){
+        sortState[catId] = "relevancia";
+        renderCategory(catId);
+        const toggle = document.querySelector(`.sort-toggle[data-cat="${catId}"]`);
+        if(toggle){
+          toggle.querySelectorAll(".sort-btn").forEach(b=>b.classList.toggle("active", b.dataset.mode === "relevancia"));
+        }
+      }
+
+      requestAnimationFrame(()=>{
+        const target = document.getElementById(targetId);
+        if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+  });
+}
+
+function wireCatNav(){
+  const chips = Array.from(document.querySelectorAll(".cat-chip"));
+  chips.forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      const target = document.getElementById(chip.dataset.target);
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  const sections = CATEGORIES.map(c=>document.getElementById(c.id)).filter(Boolean);
+  const spy = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const chip = chips.find(c=>c.dataset.target === entry.target.id);
+      if(!chip) return;
+      chips.forEach(c=>c.classList.remove("active"));
+      chip.classList.add("active");
+    });
+  }, {rootMargin:"-30% 0px -60% 0px", threshold:0});
+  sections.forEach(sec=>spy.observe(sec));
+}
+
+/* setas + gradiente que avisam que dá pra rolar o menu de categorias */
+function wireCatNavScroll(){
+  const track = document.getElementById("catNav");
+  const viewport = track ? track.closest(".cat-nav-viewport") : null;
+  const prevBtn = document.getElementById("catNavPrev");
+  const nextBtn = document.getElementById("catNavNext");
+  if(!track || !viewport || !prevBtn || !nextBtn) return;
+
+  function update(){
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const hasOverflow = maxScroll > 4;
+    const atStart = track.scrollLeft <= 4;
+    const atEnd = track.scrollLeft >= maxScroll - 4;
+
+    prevBtn.classList.toggle("is-hidden", !hasOverflow || atStart);
+    nextBtn.classList.toggle("is-hidden", !hasOverflow || atEnd);
+    viewport.classList.toggle("has-overflow-left", hasOverflow && !atStart);
+    viewport.classList.toggle("has-overflow-right", hasOverflow && !atEnd);
+  }
+
+  prevBtn.addEventListener("click", ()=> track.scrollBy({left:-220, behavior:"smooth"}));
+  nextBtn.addEventListener("click", ()=> track.scrollBy({left:220, behavior:"smooth"}));
+  track.addEventListener("scroll", update, {passive:true});
+  window.addEventListener("resize", update);
+  update();
+}
+
+/* =========================================================
+   BANNER CAROUSEL
+   ========================================================= */
+function wireBannerCarousel(){
+  const track = document.getElementById("bannerTrack");
+  const dotsWrap = document.getElementById("bannerDots");
+  const slides = Array.from(track.children);
+  if(slides.length === 0) return;
+
+  slides.forEach((_,i)=>{
+    const dot = document.createElement("button");
+    dot.className = "banner-dot" + (i===0 ? " active" : "");
+    dot.setAttribute("aria-label", "Ir para banner " + (i+1));
+    dot.addEventListener("click", ()=> goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  let current = 0;
+  function goTo(i){
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({left: track.clientWidth * current, behavior:"smooth"});
+    dots.forEach((d,di)=>d.classList.toggle("active", di===current));
+  }
+
+  let timer = setInterval(()=>goTo(current+1), 5000);
+  function pause(){ clearInterval(timer); }
+  function resume(){ clearInterval(timer); timer = setInterval(()=>goTo(current+1), 5000); }
+  track.addEventListener("mouseenter", pause);
+  track.addEventListener("mouseleave", resume);
+  track.addEventListener("touchstart", pause, {passive:true});
+  track.addEventListener("touchend", resume, {passive:true});
+
+  let scrollTimeout;
+  track.addEventListener("scroll", ()=>{
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(()=>{
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      current = i;
+      dots.forEach((d,di)=>d.classList.toggle("active", di===current));
+    }, 120);
+  }, {passive:true});
+
+  window.addEventListener("resize", ()=> track.scrollTo({left: track.clientWidth * current}));
+}
+
+/* =========================================================
+   LIGHTBOX — ampliar foto do produto ao clicar
+   ========================================================= */
+function wireLightbox(){
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const closeBtn = document.getElementById("lightboxClose");
+  if(!lightbox) return;
+
+  function open(src, caption){
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "";
+    lightboxCaption.textContent = caption || "";
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function close(){
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  /* delegação: os cards são recriados a cada ordenação, então o clique
+     é escutado no documento inteiro em vez de em cada botão individual */
+  document.addEventListener("click", (e)=>{
+    const trigger = e.target.closest(".prod-card__img.is-photo");
+    if(!trigger) return;
+    open(trigger.dataset.full, trigger.dataset.caption);
+  });
+
+  closeBtn.addEventListener("click", close);
+  lightbox.addEventListener("click", (e)=>{ if(e.target === lightbox) close(); });
+  window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") close(); });
+}
+
+/* =========================================================
+   MODAL "PRODUTOS VEGANOS" — reúne tudo que é vegano em um só
+   lugar, sob demanda. Não duplica dados: varre o MENU inteiro
+   toda vez que abre, então itens veganos novos aparecem sozinhos.
+   ========================================================= */
+function buildVeganCollection(){
+  const groups = [];
+  CATEGORIES.forEach(c=>{
+    const raw = MENU[c.id] || [];
+    if(raw.length === 0) return;
+    const isGrouped = raw[0] && raw[0].items !== undefined;
+
+    if(c.id === "veganas"){
+      /* categoria inteira já é vegana, mesmo sem tag item a item */
+      groups.push({ label: c.label, items: raw });
+      return;
+    }
+    if(isGrouped){
+      raw.forEach(g=>{
+        const veganItems = g.items.filter(it=>it.tag === "Vegano");
+        if(veganItems.length) groups.push({ label: g.group, items: veganItems });
+      });
+    } else {
+      const veganItems = raw.filter(it=>it.tag === "Vegano");
+      if(veganItems.length) groups.push({ label: c.label, items: veganItems });
+    }
+  });
+  return groups;
+}
+
+function wireVeganModal(){
+  const trigger = document.getElementById("veganModalTrigger");
+  const modal = document.getElementById("veganModal");
+  const closeBtn = document.getElementById("veganModalClose");
+  const body = document.getElementById("veganModalBody");
+  if(!trigger || !modal) return;
+
+  function open(){
+    const groups = buildVeganCollection();
+    body.innerHTML = groups.length
+      ? groups.map(g=>`
+          <h3 class="subgroup-head">${g.label}</h3>
+          <div class="prod-grid subgroup-grid">${g.items.map(item=>cardHTML(item, "produtos-veganos")).join("")}</div>
+        `).join("")
+      : `<div class="empty-msg">Nenhum produto vegano cadastrado ainda.</div>`;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function close(){
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  trigger.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", (e)=>{ if(e.target === modal) close(); });
+  window.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && modal.classList.contains("is-open")) close(); });
+}
+
+/* =========================================================
+   BUSCA — resultados em tempo real, navega até o card certo
+   ========================================================= */
+function buildSearchIndex(){
+  const index = [];
+  CATEGORIES.forEach(c=>{
+    const raw = MENU[c.id] || [];
+    const isGrouped = raw[0] && raw[0].items !== undefined;
+    const items = isGrouped ? raw.flatMap(g=>g.items) : raw;
+    items.forEach(item=>{
+      index.push({
+        name: item.name,
+        catId: c.id,
+        catLabel: c.label,
+        sizes: item.sizes || null,
+        price: item.sizes ? null : item.price,
+        cardId: `card-${c.id}-${slugify(item.name)}`,
+      });
+    });
+  });
+  return index;
+}
+
+function goToCard(catId, cardId){
+  const section = document.getElementById(catId);
+  if(section && section.classList.contains("is-collapsed")){
+    section.classList.remove("is-collapsed");
+    const toggleBtn = document.querySelector(`.cat-toggle[data-cat="${catId}"]`);
+    if(toggleBtn){
+      toggleBtn.setAttribute("aria-expanded", "true");
+      toggleBtn.setAttribute("aria-label", "Minimizar categoria");
+    }
+  }
+  requestAnimationFrame(()=>{
+    const card = document.getElementById(cardId);
+    if(!card) return;
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+    card.classList.remove("is-highlighted");
+    void card.offsetWidth; /* força reflow pra reiniciar a animação */
+    card.classList.add("is-highlighted");
+    setTimeout(()=>card.classList.remove("is-highlighted"), 1500);
+  });
+}
+
+function wireSearch(){
+  const input = document.getElementById("searchInput");
+  const resultsEl = document.getElementById("searchResults");
+  const clearBtn = document.getElementById("searchClear");
+  if(!input) return;
+
+  const index = buildSearchIndex();
+
+  function closeResults(){
+    resultsEl.classList.remove("is-open");
+  }
+
+  function renderResults(query){
+    const q = normalizeText(query.trim());
+    clearBtn.classList.toggle("is-visible", query.length > 0);
+    if(!q){ closeResults(); return; }
+
+    const matches = index.filter(it=>normalizeText(it.name).includes(q)).slice(0, 8);
+    resultsEl.innerHTML = matches.length
+      ? matches.map(m=>{
+        const priceHTML = m.sizes
+          ? `<span class="search-result__price search-result__price--dual">
+              <span class="sr-price-part"><small>Broto</small>${formatPrice(m.sizes.broto)}</span>
+              <span class="sr-price-part"><small>Grande</small>${formatPrice(m.sizes.grande)}</span>
+            </span>`
+          : `<span class="search-result__price">${formatPrice(m.price)}</span>`;
+        return `
+        <div class="search-result" data-card="${m.cardId}" data-cat="${m.catId}" role="option">
+          <span>
+            <span class="search-result__name">${m.name}</span>
+            <span class="search-result__cat">${m.catLabel}</span>
+          </span>
+          ${priceHTML}
+        </div>`;
+      }).join("")
+      : `<div class="search-empty">Nenhum produto encontrado para "${query}"</div>`;
+    resultsEl.classList.add("is-open");
+  }
+
+  input.addEventListener("input", ()=> renderResults(input.value));
+  input.addEventListener("focus", ()=>{ if(input.value.trim()) renderResults(input.value); });
+
+  resultsEl.addEventListener("click", (e)=>{
+    const row = e.target.closest(".search-result");
+    if(!row) return;
+    goToCard(row.dataset.cat, row.dataset.card);
+    input.value = "";
+    closeResults();
+    clearBtn.classList.remove("is-visible");
+  });
+
+  clearBtn.addEventListener("click", ()=>{
+    input.value = "";
+    closeResults();
+    clearBtn.classList.remove("is-visible");
+    input.focus();
+  });
+
+  document.addEventListener("click", (e)=>{
+    if(!e.target.closest(".search-wrap")) closeResults();
+  });
+  window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeResults(); });
+}
+
+/* =========================================================
+   PROMO FLUTUANTE — selo de oferta no canto da tela
+   ========================================================= */
+function wirePromoFloat(){
+  const el = document.getElementById("promoFloat");
+  if(!el || !PROMO_FLOAT.enabled) return;
+  if(sessionStorage.getItem("promoFloatClosed") === "1") return;
+
+  el.innerHTML = `
+    <a class="promo-float__card" href="${waLink(PROMO_FLOAT.name)}" target="_blank" rel="noopener">
+      <span class="promo-float__badge">${PROMO_FLOAT.badge}</span>
+      <p class="promo-float__name">${PROMO_FLOAT.name}</p>
+      <p class="promo-float__price">por apenas <strong>${formatPrice(PROMO_FLOAT.price)}</strong></p>
+      <span class="promo-float__cta">${WHATS_ICON} Pedir agora</span>
+    </a>
+    <button type="button" class="promo-float__close" aria-label="Fechar aviso de oferta">×</button>
+  `;
+
+  el.querySelector(".promo-float__close").addEventListener("click", (e)=>{
+    e.preventDefault();
+    el.classList.remove("is-visible");
+    sessionStorage.setItem("promoFloatClosed", "1");
+  });
+
+  setTimeout(()=> el.classList.add("is-visible"), PROMO_FLOAT.delayMs);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+buildStaticLayout();
+renderAll();
+wireSortToggles();
+wireCatToggles();
+wireSubcatNav();
+wireCatNav();
+wireCatNavScroll();
+wireBannerCarousel();
+wireLightbox();
+wireVeganModal();
+wireSearch();
+wirePromoFloat();
+</script>
+</body>
+</html>
